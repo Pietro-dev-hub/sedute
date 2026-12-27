@@ -1,0 +1,107 @@
+SEDUTE
+Registro dei tuoi pazienti: anagrafica, sedute una per una, obiettivi, pagamenti e lordo incassato.
+Dati cifrati con una password principale. Funziona anche senza rete. Nessun account, nessun server, nessuna notifica.
+
+COSA C'È DENTRO QUESTA CARTELLA
+index.html, sw.js, manifest.webmanifest, la cartella fonts e la cartella icons.
+Questo file (LEGGIMI.txt) non serve al sito: puoi caricarlo o no, è uguale.
+I dati dei tuoi pazienti NON sono in nessuno di questi file.
+
+
+1) PRIMA PUBBLICAZIONE SU GITHUB (una volta sola)
+
+1. Apri github.com ed entra con il tuo account (pietro-dev-hub).
+2. In alto a destra tocca il simbolo +, poi "New repository".
+3. In "Repository name" scrivi: sedute   (tutto minuscolo, senza spazi).
+4. Lascia selezionato "Public". Metti la spunta su "Add a README file".
+5. Tocca "Create repository".
+6. Tocca "Add file", poi "Upload files".
+7. Trascina dentro il CONTENUTO della cartella Sedute_Sito: index.html, sw.js, manifest.webmanifest e le cartelle fonts e icons. Non trascinare la cartella Sedute_Sito stessa.
+8. Aspetta che finisca il caricamento, poi tocca "Commit changes".
+9. Vai su "Settings", poi "Pages" (nel menu a sinistra).
+10. Sotto "Branch" scegli "main", lascia "/ (root)" e tocca "Save".
+11. Aspetta 1 o 2 minuti. L'indirizzo sarà:
+    https://pietro-dev-hub.github.io/sedute/
+
+Non cambiare mai il nome del repository: l'indirizzo cambierebbe e i dati salvati nel telefono non si ritroverebbero più.
+
+Il repository è pubblico, quindi chiunque può leggere il codice del sito. Nessuno può leggere i dati dei tuoi pazienti, perché non sono lì: stanno solo nel tuo telefono (o nel tuo computer), cifrati.
+
+Su GitHub non caricare mai il file di backup, né un elenco di pazienti, né la password.
+
+
+2) INSTALLARE L'APP SUL TELEFONO
+
+Android (Chrome): apri l'indirizzo, tocca i tre puntini in alto a destra, poi "Installa app" (o "Aggiungi a schermata Home").
+iPhone (Safari): tocca il tasto di condivisione, poi "Aggiungi alla schermata Home".
+
+Installa l'app PRIMA di creare la password e di scrivere i pazienti. I dati restano nel browser in cui li scrivi: se li scrivi in Chrome e poi apri l'app installata, trovi un registro vuoto. Il backup (sezione 6) serve anche per spostarli.
+
+
+3) LA PASSWORD PRINCIPALE: LEGGILA CON ATTENZIONE
+
+La prima volta l'app ti chiede di creare una password principale. Serve ogni volta che la apri e cifra tutti i dati (PBKDF2 con 600000 giri e AES-GCM a 256 bit).
+
+1. Se la dimentichi, nessuno può recuperare i dati. Non io, non GitHub, non Google. Non esiste una procedura di recupero.
+2. Scegli quattro o cinque parole che non c'entrano tra loro, per esempio "limone corda pietra aprile 38". Non usare questa: è solo un esempio.
+3. Scrivila su un foglio e tienilo in un posto sicuro, lontano dal telefono.
+4. L'app si blocca da sola dopo 5 minuti senza uso (puoi scegliere 1, 2, 5 o 15 minuti in Altro, sezione Sicurezza). Anche "Blocca ora" la chiude subito.
+5. Il backup è cifrato con la stessa password. Se cambi password, i backup vecchi si aprono ancora con la password di quando li hai salvati.
+6. In Altro trovi "Cambia la password principale".
+
+
+4) COME SI USA
+
+Agenda. Mostra il giorno, la settimana o le prossime sedute. Tocca il cerchio a sinistra di una seduta per segnarla come svolta (con "Annulla" nell'avviso in basso la rimetti com'era). Il pulsante + in alto crea una seduta nuova.
+
+Pazienti. Nome, sigla, telefono, indirizzo, "In studio" o "Domicilio", tariffa a seduta, problema principale e note. Il paziente può avere più percorsi (per esempio "Lombalgia cronica", con le sedute previste) e per ogni percorso una lista di obiettivi da segnare come raggiunti. Dalla scheda chiami il paziente o apri l'indirizzo nelle mappe.
+
+Sedute. Per ogni seduta: data, ora, durata, dove, percorso, stato (Prevista, Svolta, Assente, Annullata), cosa hai fatto, tecniche, dolore da 0 a 10, cosa fare alla prossima e importo. Quattro funzioni in più:
+1. "Ripeti l'ultima seduta" copia tecniche e testo dell'ultima seduta, poi li correggi.
+2. Le tecniche rapide sono le tue: le crei, le cambi e le togli in Altro, "Tecniche rapide".
+3. Nel modulo puoi spuntare la ripetizione per creare una serie (fino a 52 sedute).
+4. Se due sedute si sovrappongono, l'app ti avvisa e puoi salvare comunque.
+
+Pagamenti. Registra data, importo e metodo (contanti, bonifico, POS, altro). Un pagamento copre le sedute svolte più vecchie. Nella scheda del paziente vedi quanto resta da incassare. I pacchetti prepagati (per esempio 8 sedute a 300 euro) mostrano quante sedute restano e non fanno comparire un saldo da pagare a ogni seduta.
+
+Soldi. Il lordo incassato del mese e dell'anno, diviso tra studio e domicilio e per metodo, con le sedute svolte, le assenze e quelle ancora previste. "Copia l'importo" copia la cifra (per esempio 350,00) da incollare nell'app Cento. Il lordo conta i pagamenti per data di incasso, non per data della seduta: chiedi al commercialista quale criterio ti serve. "Ricevute da emettere" elenca i pagamenti per cui non hai ancora segnato la ricevuta o la fattura. "Elenco incassi per il commercialista" scarica un file CSV, con le sigle oppure con i nomi, a tua scelta.
+
+Da controllare. È una lista dentro l'app, che compare in Agenda quando c'è qualcosa: pazienti che non vedi da 3 settimane o più, percorsi quasi finiti, pacchetti che stanno finendo, saldi da incassare, sedute passate non ancora segnate. L'app non ti manda nessun avviso: la lista c'è solo quando la apri.
+
+
+5) NOTIFICHE E CALENDARIO
+
+Sedute non manda nessuna notifica, di nessun tipo, e non chiede mai il permesso di mandarle. Lo hai chiesto tu e il codice non contiene nulla per farlo.
+
+In Altro, sezione Calendario, "Esporta le sedute previste" crea un file .ics con le sedute previste da oggi in poi. Dentro ci sono solo data, ora e la sigla del paziente (per esempio "AB"), mai il nome, il telefono o l'indirizzo, e nessun promemoria. Aprilo dal telefono e scegli Calendario. È una copia: se poi cambi la seduta in Sedute, il Calendario non si aggiorna da solo. Anche con la sola sigla, il file contiene i tuoi orari di lavoro: se non ti serve, non esportarlo.
+
+
+6) BACKUP
+
+I dati stanno solo in questo telefono, in questo browser. Se cancelli i dati del browser, disinstalli Chrome o perdi il telefono, sparisce tutto.
+
+1. Altro, poi "Salva un backup". Si scarica un file sedute-backup con la data. È cifrato con la tua password principale.
+2. Conservalo in un posto tuo (cloud personale, chiavetta, computer). Non metterlo su GitHub.
+3. Rifallo ogni tanto. L'app te lo ricorda dopo 7 giorni dal primo paziente e poi dopo 14 giorni dall'ultimo backup.
+
+Senza la password il backup non si apre. Per ripristinare su un telefono nuovo: installa l'app, nella schermata iniziale scegli il ripristino da backup (oppure, se hai già dei dati, Altro e "Importa un backup"). Se importi un backup su un telefono che ha già dei dati, i dati si uniscono: i pazienti uguali non si ripetono e vince la modifica più recente.
+
+
+7) AGGIORNARE L'APP IN FUTURO
+
+1. Apri il repository sedute su GitHub, "Add file", "Upload files".
+2. Trascina i file nuovi (stessi nomi): sostituiscono quelli vecchi.
+3. "Commit changes", aspetta 1 o 2 minuti.
+4. Sul telefono chiudi l'app e riaprila due volte.
+I dati non cambiano con gli aggiornamenti.
+
+
+8) PRIVACY E LIMITI, DETTI CHIARAMENTE
+
+1. Questa app NON sostituisce la cartella clinica, le fatture o il Sistema Tessera Sanitaria. È un registro di appoggio.
+2. Privacy. Nei documenti del Garante che ho letto (2019), i professionisti sanitari tenuti al segreto professionale non hanno bisogno del consenso del paziente per le cure, ma devono dare un'informativa completa. I professionisti che lavorano in autonomia non devono nominare un responsabile della protezione dei dati e tutti tengono un registro dei trattamenti. Quei documenti parlano di medici: per un fisioterapista conferma gli obblighi con il tuo Ordine o con un consulente privacy. Io non sono un avvocato.
+3. Nessuna sincronizzazione: ogni dispositivo ha il suo registro. Il backup è il solo modo per spostare i dati.
+4. Nessuna notifica, come scritto nella sezione 5.
+5. Chrome o Android possono cancellare i dati dei siti se liberi memoria o disinstalli il browser. Fai il backup.
+6. I limiti sono 800 pazienti, 6000 sedute e 6000 pagamenti.
+7. È stata provata in un browser Chrome simulato sul computer, con migliaia di controlli automatici: creazione e blocco con password, pazienti, sedute, serie, pagamenti, pacchetti, calcolo del lordo, backup cifrato, importazione senza doppioni, file per il Calendario, uso senza rete, schermi da 320 a 600 pixel, tema chiaro e scuro, italiano e inglese. Non è stata provata su telefoni veri, non è stata provata su iPhone e non è stata provata con un Calendario vero, né dopo la pubblicazione su GitHub Pages. Per questo, i primi giorni usala con un paziente di prova e controlla che quello che vedi sia giusto.
